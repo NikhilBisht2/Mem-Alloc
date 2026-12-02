@@ -1,0 +1,37 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Build, test, coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build (warnings are errors)
+        run: make clean && make EXTRA_CFLAGS=-Werror demo test_allocator
+
+      - name: Run tests
+        run: make test
+
+      - name: Coverage
+        run: make coverage
+
+  sanitizers:
+    name: UBSan + ThreadSanitizer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run tests under UBSan
+        run: make clean && make ubsan
+
+      - name: Run tests under ThreadSanitizer
+        run: |
+          # ThreadSanitizer needs a smaller ASLR range on newer kernels
+          sudo sysctl vm.mmap_rnd_bits=28
+          make tsan

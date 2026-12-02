@@ -1,0 +1,13 @@
+# build outputs
+demo
+mem-Alloc
+test_allocator
+test_allocator_ubsan
+test_allocator_tsan
+test_allocator_cov
+*.o
+
+# coverage data
+*.gcda
+*.gcno
+*.gcov
