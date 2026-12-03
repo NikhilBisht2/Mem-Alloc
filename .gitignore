@@ -11,3 +11,5 @@ test_allocator_cov
 *.gcda
 *.gcno
 *.gcov
+
+/.vscode
